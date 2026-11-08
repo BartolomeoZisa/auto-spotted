@@ -97,6 +97,10 @@ def update_sheet_status(row_number, status_value):
 # ---------------------------------------------------------------------------
 def process_with_gemini(text):
     print("Processing post with Gemini...")
+
+    # Promo policy: personal services (e.g. tutoring) are published for free;
+    # party/event promotion is reserved for paid placements, so it is rejected
+    # until a paid-promo path exists.
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     current_time = datetime.now().astimezone().strftime("%A, %Y-%m-%d %H:%M %Z")
@@ -128,7 +132,12 @@ def process_with_gemini(text):
     (spotting a person is fine, but if the post is about "looking for a date" or "looking for a hookup" it should be rejected).
     Asking if someone spotted is single and/or making a compliment (e.g. "are you single?", "you're cute/beautiful") is OK and should be approved, not rejected.
 
-    2. Formatting:
+    2. Advertising & promotion policy:
+    - ALLOWED: personal offers of services by the poster (private lessons, tutoring, language practice/conversations, translations, babysitting, and similar). Do NOT reject these as spam.
+    - REJECTED: promotion or advertising of parties, club nights, concerts, festivals, aperitivi, or any other organised event, including promotions run by venues, clubs or promoters. These are paid placements and are not published for free.
+    - Only the PURPOSE of the post matters: an ordinary spotted message that merely mentions a party or event (e.g. "I saw you at the party on Saturday") is fine and must be approved.
+
+    3. Formatting:
     - `approved`: Return boolean (`true` or `false`).
     - `caption`: A short, engaging Instagram caption with 3-5 relevant hashtags. If rejected, put an empty string `""`.
     - Write `caption` in the same language as the submission.
